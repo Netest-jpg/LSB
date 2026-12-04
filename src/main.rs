@@ -1,6 +1,6 @@
 use image::ImageReader;
 use std::error::Error;
-use std::io;
+use std::io::{self, Read};
 use std::str::from_utf8;
 
 fn main() -> Result<(), Box<dyn Error>> {
@@ -10,7 +10,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     let mut raw = image.to_rgb8().into_raw();
 
     let mut input = String::new();
-    io::stdin().read_line(&mut input)?;
+    io::stdin().read_to_string(&mut input)?;
     let message = input.trim().as_bytes();
 
     let mut payload = (message.len() as u32).to_be_bytes().to_vec();
